@@ -3,6 +3,7 @@
 var $=function(s){return document.querySelector(s)},all=function(s){return document.querySelectorAll(s)};
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var mobileView=matchMedia('(max-width:700px)').matches;
 document.documentElement.classList.add('js');
 
 /* loader: skip the wait when the visitor requests reduced motion */
@@ -67,7 +68,7 @@ function onScroll(){
   var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform='scaleX('+(h>0?y/h:0)+')';
   nav.classList.toggle('sc',y>30);
-  if(!reduce){
+  if(!reduce&&!mobileView){
     var hh=hero.offsetHeight,p=Math.min(Math.max((y-hh*.25)/(hh*.7),0),1);
     sweep.style.transform='skewX(-14deg) translateX('+(-130+p*330)+'%)';
     var d=Math.min(y,hh);
@@ -114,12 +115,12 @@ $('#f').onsubmit=function(e){e.preventDefault();var d=new FormData(e.target),sta
 
 /* Optimized particles: preserve the visual effect with a lighter render loop. */
 var cv=$('#fx'),x=cv.getContext('2d',{alpha:true}),W,H,P=[],dpr=Math.min(devicePixelRatio||1,1.5),mob=innerWidth<700;
-var particleFrame=0,lastParticleFrame=0,particleFPS=mob?30:40,particleDelay=1000/particleFPS;
+var particleFrame=0,lastParticleFrame=0,particleFPS=mob?24:40,particleDelay=1000/particleFPS;
 function rs(){
-  W=innerWidth;H=innerHeight;mob=W<700;dpr=Math.min(devicePixelRatio||1,mob?1.25:1.5);
+  W=innerWidth;H=innerHeight;mob=W<700;dpr=Math.min(devicePixelRatio||1,mob?1:1.5);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);
-  particleFPS=mob?30:40;particleDelay=1000/particleFPS;
-  var n=mob?16:38;
+  particleFPS=mob?24:40;particleDelay=1000/particleFPS;
+  var n=mob?9:38;
   P=Array.from({length:n},function(){var z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z:z,r:z*5+1.1,vx:(Math.random()-.5)*.3,vy:-(Math.random()*.35+.08)*(.4+z),a:Math.random()*.55+.25,t:Math.random()*6}});
 }
 function draw(now){
@@ -138,7 +139,8 @@ function draw(now){
     var yy=((p.y-sy*p.z)%(H+40)+H+40)%(H+40)-20,al=p.a*(.7+.3*Math.sin(p.t));
     x.beginPath();x.arc(p.x,yy,p.r,0,6.2832);
     x.fillStyle='rgba(255,'+(31+p.z*40|0)+','+(75+p.z*30|0)+','+al+')';
-    x.shadowBlur=p.r*(p.z>.6?5:2.5);x.shadowColor='#ff1f4b';x.fill();
+    if(!mob){x.shadowBlur=p.r*(p.z>.6?5:2.5);x.shadowColor='#ff1f4b'}else{x.shadowBlur=0}
+    x.fill();
   }
   x.shadowBlur=0;
   if(!mob){

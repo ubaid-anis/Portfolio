@@ -584,3 +584,20 @@ footer a{color:#ff91b0;font:700 10px 'Space Grotesk';letter-spacing:1px}
 
 /* Contact form: make the optional budget selector's initial state clear */
 #client-budget:disabled{opacity:.62;cursor:not-allowed}
+
+
+/* Mobile performance tuning: retain the same visual identity with lighter effects. */
+@media(max-width:700px){
+  body{background-attachment:scroll}
+  nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,14,20,.94);box-shadow:0 6px 22px rgba(0,0,0,.32)}
+  .btn{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .shard{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 32px rgba(0,0,0,.28)}
+  .shard:before{animation-duration:10s}
+  .smoke{filter:blur(18px);opacity:.42}
+  .smoke.s2{mix-blend-mode:normal;opacity:.32}
+  .ph{box-shadow:0 0 0 6px rgba(255,40,88,.04),0 0 32px rgba(255,31,75,.3),0 18px 42px rgba(0,0,0,.42)}
+  .orbit{box-shadow:0 0 12px rgba(255,31,75,.07),inset 0 0 12px rgba(255,31,75,.04)}
+  .orbit-core{filter:blur(4px)}
+  .tech-chip{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 5px 16px rgba(0,0,0,.24)}
+  .tech-particle{box-shadow:0 0 7px rgba(255,40,88,.45)}
+}
